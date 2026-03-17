@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: weatherapp-auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: weatherapp-auth
+  template:
+    metadata:
+      labels:
+        app: weatherapp-auth
+    spec:
+      containers:
+      - name: weatherapp-auth
+        image: afakharany/weatherapp-auth:lab
+        imagePullPolicy: IfNotPresent
+        resources:
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 8080
+        env:
+        - name: DB_HOST
+          value: mysql
+        - name: DB_PORT
+          value: "3306"
+        - name: DB_USER
+          value: myuser
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mysecret    
+              key: user-password  
+        - name: DB_NAME
+          value: mydb 
+        - name: KEY-SECRET
+          valueFrom:
+            secretKeyRef:
+              name: mysecret
+              key: secret-key       
+
